@@ -312,14 +312,37 @@ async function run() {
 
         //  alll.....tourGuides....here ...
 
+// app.get('/booking', async (req, res) => {
+//   const email = req.query.email;
+//   const page = parseInt(req.query.page);
+// const size = parseInt(req.query.size);
+
+//   console.log(req.query)
+
+//   try {
+//     const bookings = await bookingCollection.find({   $or: [
+//           { touristEmail: email },
+//           { tourGuideEmail: email },
+//         ],  }).skip(page * size) .limit(size).toArray();
+//     res.send(bookings);
+//   } catch (error) {
+//     console.error('Error fetching bookings:', error);
+//     res.status(500).send({ message: 'Server error' });
+//   }
+// });
+
 
 
         // verifyFBToken, verifyAdmin,........
 
         app.get("/tourGuides/pending", async (req, res) => {
+
+             const page = parseInt(req.query.page);
+           const size = parseInt(req.query.size);
+
             try {
                 const pendingtourGuides = await tourguideCollection
-                    .find({ status: "pending" })
+                    .find({ status: "pending" }).skip(page * size) .limit(size)
                     .toArray();
 
                 res.send(pendingtourGuides);
@@ -328,6 +351,13 @@ async function run() {
                 res.status(500).send({ message: "Failed to load pending tourGuides" });
             }
         });
+
+
+        app.get('/tourGuides/pendingCount', async (req, res) => {
+     const email = req.query.email;
+      const count = await tourguideCollection.countDocuments({status: "pending"   });
+      res.send({ count });
+    })
 
         // post....tourGuides.....create..new...
 
@@ -480,18 +510,32 @@ async function run() {
 
 app.get('/booking', async (req, res) => {
   const email = req.query.email;
+  const page = parseInt(req.query.page);
+const size = parseInt(req.query.size);
+
+  console.log(req.query)
 
   try {
     const bookings = await bookingCollection.find({   $or: [
           { touristEmail: email },
           { tourGuideEmail: email },
-        ],  }).toArray();
+        ],  }).skip(page * size) .limit(size).toArray();
     res.send(bookings);
   } catch (error) {
     console.error('Error fetching bookings:', error);
     res.status(500).send({ message: 'Server error' });
   }
 });
+
+
+ app.get('/bookingCount', async (req, res) => {
+     const email = req.query.email;
+      const count = await bookingCollection.countDocuments({   $or: [
+          { touristEmail: email },
+          { tourGuideEmail: email },
+        ],  });
+      res.send({ count });
+    })
 
 
 
