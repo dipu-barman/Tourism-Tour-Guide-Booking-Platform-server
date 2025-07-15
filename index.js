@@ -815,19 +815,9 @@ async function run() {
         // });
 
 
-        // DELETE a full document by ID
-        // app.delete('/stories/:id', async (req, res) => {
-        //   const { id } = req.params;
-        //   try {
-        //     const result = await storiesCollection.deleteOne({ _id: new ObjectId(id) });
+        
 
-        //    res.send(result)
-        //   } catch (error) {
-        //     res.status(500).send({ success: false, error: error.message });
-        //   }
-        // });
-
-
+// ,,,,,,,,,,,,,,,delete
 
         app.delete('/stories/:id', async (req, res) => {
             const id = req.params.id;
