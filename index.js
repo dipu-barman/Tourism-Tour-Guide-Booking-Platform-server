@@ -420,6 +420,7 @@ async function run() {
             }
         });
 
+// ,,,,,,,,,,,,,,,,,,,,,,,,,pendingcount.......
 
         app.get('/tourGuides/pendingCount', async (req, res) => {
             const email = req.query.email;
@@ -632,7 +633,7 @@ async function run() {
         // });
 
 
-
+// ,,,,,,,,,,,,,,,,booking id........
 
 
         app.get('/booking/:id', async (req, res) => {
@@ -703,6 +704,7 @@ async function run() {
             }
         });
 
+// ,,,,,,,,,,,,,get total payments
 
         app.get('/payments/total', async (req, res) => {
             try {
