@@ -3,7 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 // const jwt = require('jsonwebtoken');
 // const cookieParser = require('cookie-parser'); 
- const stripe = require('stripe')(process.env.PAYMENT_GATEWAY_KEY);
+const stripe = require('stripe')(process.env.PAYMENT_GATEWAY_KEY);
 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 //   const stripe = require('stripe')(process.env.PAYMENT_GATEWAY_KEY);
@@ -70,7 +70,7 @@ async function run() {
             }
         }
 
-// admin verfy .....
+        // admin verfy .....
         const verifyAdmin = async (req, res, next) => {
             const email = req.decoded.email;
             const query = { email }
@@ -157,9 +157,9 @@ async function run() {
 
 
 
-// ..................get all user ,role ,email
+        // ..................get all user ,role ,email
 
-         app.get("/users", async (req, res) => {
+        app.get("/users", async (req, res) => {
             const { email, role } = req.query;
 
             const query = {
@@ -175,9 +175,9 @@ async function run() {
             }
         });
 
-// role count ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+        // role count ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
-           app.get('/users/roleCount', async (req, res) => {
+        app.get('/users/roleCount', async (req, res) => {
             const pipeline = [
                 {
                     $group: {
@@ -201,6 +201,8 @@ async function run() {
         })
 
 
+        // ,,,,,,,,,,,,,,,,,,,,,,,,
+
 
         app.get('/users/:id', async (req, res) => {
             const id = req.params.id;
@@ -210,7 +212,8 @@ async function run() {
         });
 
 
-        // GET: Get user role by email
+        // GET: Get user role by email,,,,,,,,,,,,
+
         app.get('/users/:email/role', async (req, res) => {
             try {
                 const email = req.params.email;
@@ -234,7 +237,7 @@ async function run() {
 
 
 
-     
+
 
 
         //  create user collection ......
@@ -347,7 +350,7 @@ async function run() {
             }
         })
 
-      
+
 
 
         //    Get random data to packeges...........
@@ -363,12 +366,12 @@ async function run() {
         });
 
         app.get('/packagesCount', async (req, res) => {
-      const count = await packagesCollection.estimatedDocumentCount();
-      res.send({ count });
-    })
+            const count = await packagesCollection.estimatedDocumentCount();
+            res.send({ count });
+        })
 
 
-          app.get('/packages/:id', async (req, res) => {
+        app.get('/packages/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
             const result = await packagesCollection.findOne(query);
@@ -392,24 +395,24 @@ async function run() {
 
         //  alll.....tourGuides....here ...
 
-// app.get('/booking', async (req, res) => {
-//   const email = req.query.email;
-//   const page = parseInt(req.query.page);
-// const size = parseInt(req.query.size);
+        // app.get('/booking', async (req, res) => {
+        //   const email = req.query.email;
+        //   const page = parseInt(req.query.page);
+        // const size = parseInt(req.query.size);
 
-//   console.log(req.query)
+        //   console.log(req.query)
 
-//   try {
-//     const bookings = await bookingCollection.find({   $or: [
-//           { touristEmail: email },
-//           { tourGuideEmail: email },
-//         ],  }).skip(page * size) .limit(size).toArray();
-//     res.send(bookings);
-//   } catch (error) {
-//     console.error('Error fetching bookings:', error);
-//     res.status(500).send({ message: 'Server error' });
-//   }
-// });
+        //   try {
+        //     const bookings = await bookingCollection.find({   $or: [
+        //           { touristEmail: email },
+        //           { tourGuideEmail: email },
+        //         ],  }).skip(page * size) .limit(size).toArray();
+        //     res.send(bookings);
+        //   } catch (error) {
+        //     console.error('Error fetching bookings:', error);
+        //     res.status(500).send({ message: 'Server error' });
+        //   }
+        // });
 
 
 
@@ -417,12 +420,12 @@ async function run() {
 
         app.get("/tourGuides/pending", async (req, res) => {
 
-             const page = parseInt(req.query.page);
-           const size = parseInt(req.query.size);
+            const page = parseInt(req.query.page);
+            const size = parseInt(req.query.size);
 
             try {
                 const pendingtourGuides = await tourguideCollection
-                    .find({ status: "pending" }).skip(page * size) .limit(size)
+                    .find({ status: "pending" }).skip(page * size).limit(size)
                     .toArray();
 
                 res.send(pendingtourGuides);
@@ -434,10 +437,10 @@ async function run() {
 
 
         app.get('/tourGuides/pendingCount', async (req, res) => {
-     const email = req.query.email;
-      const count = await tourguideCollection.countDocuments({status: "pending"   });
-      res.send({ count });
-    })
+            const email = req.query.email;
+            const count = await tourguideCollection.countDocuments({ status: "pending" });
+            res.send({ count });
+        })
 
         // post....tourGuides.....create..new...
 
@@ -449,7 +452,7 @@ async function run() {
         });
 
 
-// ..................
+        // ..................
 
         app.patch("/tourGuides/:id/status", async (req, res) => {
             const { id } = req.params;
@@ -510,7 +513,7 @@ async function run() {
         });
 
 
-        
+
         //    Get random data to stoires...........
 
         app.get("/stories/random", async (req, res) => {
@@ -523,7 +526,7 @@ async function run() {
             }
         });
 
-    //  create ....new ..sotory...
+        //  create ....new ..sotory...
 
         app.post('/stories', async (req, res) => {
 
@@ -553,97 +556,101 @@ async function run() {
         })
 
 
-// ................
+        // ................
         app.delete('/stories/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
             const result = await storiesCollection.deleteOne(query);
             res.send(result);
         });
-// ..............................booking
+        // ..............................booking
 
 
- app.post('/booking', async (req, res) => {
+        app.post('/booking', async (req, res) => {
 
 
             const user = req.body;
             const result = await bookingCollection.insertOne(user);
             res.send(result);
         })
-// .........................
+        // .........................
 
-//  app.get("/booking", async (req, res) => {
-//             const { email, role } = req.query;
+        //  app.get("/booking", async (req, res) => {
+        //             const { email, role } = req.query;
 
-//             const query = {
-//                 ...(role ? { role: { $in: ["tourist", "tourGuide"], $eq: role } } : {}),
-//                 ...(touristEmail ? { email } : {}),
-//             };
+        //             const query = {
+        //                 ...(role ? { role: { $in: ["tourist", "tourGuide"], $eq: role } } : {}),
+        //                 ...(touristEmail ? { email } : {}),
+        //             };
 
-//             try {
-//                 const result = await bookingCollection.find(query).sort({ createdAt: -1 }).toArray();
-//                 res.send(result);
-//             } catch (error) {
-//                 res.status(500).json({ error: "Failed to fetch stories" });
-//             }
-//         });
+        //             try {
+        //                 const result = await bookingCollection.find(query).sort({ createdAt: -1 }).toArray();
+        //                 res.send(result);
+        //             } catch (error) {
+        //                 res.status(500).json({ error: "Failed to fetch stories" });
+        //             }
+        //         });
 
-app.get('/booking', async (req, res) => {
-  const email = req.query.email;
-  const page = parseInt(req.query.page);
-const size = parseInt(req.query.size);
+        app.get('/booking', async (req, res) => {
+            const email = req.query.email;
+            const page = parseInt(req.query.page);
+            const size = parseInt(req.query.size);
 
-  console.log(req.query)
+            console.log(req.query)
 
-  try {
-    const bookings = await bookingCollection.find({   $or: [
-          { touristEmail: email },
-          { tourGuideEmail: email },
-        ],  }).skip(page * size) .limit(size).toArray();
-    res.send(bookings);
-  } catch (error) {
-    console.error('Error fetching bookings:', error);
-    res.status(500).send({ message: 'Server error' });
-  }
-});
-
-
- app.get('/bookingCount', async (req, res) => {
-     const email = req.query.email;
-      const count = await bookingCollection.countDocuments({   $or: [
-          { touristEmail: email },
-          { tourGuideEmail: email },
-        ],  });
-      res.send({ count });
-    })
+            try {
+                const bookings = await bookingCollection.find({
+                    $or: [
+                        { touristEmail: email },
+                        { tourGuideEmail: email },
+                    ],
+                }).skip(page * size).limit(size).toArray();
+                res.send(bookings);
+            } catch (error) {
+                console.error('Error fetching bookings:', error);
+                res.status(500).send({ message: 'Server error' });
+            }
+        });
 
 
+        app.get('/bookingCount', async (req, res) => {
+            const email = req.query.email;
+            const count = await bookingCollection.countDocuments({
+                $or: [
+                    { touristEmail: email },
+                    { tourGuideEmail: email },
+                ],
+            });
+            res.send({ count });
+        })
 
-// app.get("/booking/:email", async (req, res) => {
-//   try {
-//     const email = req.params.email;
 
-//     const result = await bookingCollection
-//       .find({
+
+        // app.get("/booking/:email", async (req, res) => {
+        //   try {
+        //     const email = req.params.email;
+
+        //     const result = await bookingCollection
+        //       .find({
         // $or: [
         //   { touristEmail: email },
         //   { tourGuideEmail: email },
         // ],
-//       })
-//       .toArray();
+        //       })
+        //       .toArray();
 
-//     res.send(result);
-//   } catch (error) {
-//     console.error("Failed to fetch bookings:", error);
-//     res.status(500).send({ error: "Internal Server Error" });
-//   }
-// });
-
-
+        //     res.send(result);
+        //   } catch (error) {
+        //     console.error("Failed to fetch bookings:", error);
+        //     res.status(500).send({ error: "Internal Server Error" });
+        //   }
+        // });
 
 
 
-          app.get('/booking/:id', async (req, res) => {
+
+
+        app.get('/booking/:id', async (req, res) => {
             const id = req.params.id;
             const query = { _id: new ObjectId(id) };
             const result = await bookingCollection.findOne(query);
@@ -688,10 +695,10 @@ const size = parseInt(req.query.size);
             }
         });
 
-    
-// .........................
 
-   app.get('/payments',  async (req, res) => {
+        // .........................
+
+        app.get('/payments', async (req, res) => {
 
             try {
                 const userEmail = req.query.email;
@@ -713,29 +720,29 @@ const size = parseInt(req.query.size);
 
 
         app.get('/payments/total', async (req, res) => {
-  try {
-    const result = await paymentsCollection.aggregate([
-      {
-        $group: {
-          _id: null,
-          totalAmount: {
-            $sum: { $toDouble: "$amount" }
-          }
-        }
-      }
-    ]).toArray();
+            try {
+                const result = await paymentsCollection.aggregate([
+                    {
+                        $group: {
+                            _id: null,
+                            totalAmount: {
+                                $sum: { $toDouble: "$amount" }
+                            }
+                        }
+                    }
+                ]).toArray();
 
-    const total = result[0]?.totalAmount || 0;
-    res.send({ total });
-  } catch (error) {
-    console.error("Error calculating total payment:", error);
-    res.status(500).send({ error: "Failed to calculate total amount" });
-  }
-});
+                const total = result[0]?.totalAmount || 0;
+                res.send({ total });
+            } catch (error) {
+                console.error("Error calculating total payment:", error);
+                res.status(500).send({ error: "Failed to calculate total amount" });
+            }
+        });
 
 
 
-// POST: Record payment and update parcel status
+        // POST: Record payment and update parcel status
         app.post('/payments', async (req, res) => {
             try {
                 const { parcelId, email, amount, paymentMethod, transactionId } = req.body;
@@ -779,7 +786,7 @@ const size = parseInt(req.query.size);
         });
 
 
-// ,,,,,,,,,,,,,,,,,,,,,,,,,,,
+        // ,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
         app.post('/create-payment-intent', async (req, res) => {
             const amountInCents = req.body.amountInCents
