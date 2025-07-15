@@ -47,6 +47,49 @@ async function run() {
         const tourguideCollection = db.collection('tourGuides');
         const paymentsCollection = db.collection('payments');
 
+        // ,,,,,,,,,,,,,,,,,,,,,,,verify
+
+        const verifylocal = async (req, res, next) => {
+            const authHeader = req.headers.authorization;
+            if (!authHeader) {
+                return res.status(401).send({ message: 'unauthorized access' })
+            }
+            const token = authHeader.split(' ')[1];
+            if (!token) {
+                return res.status(401).send({ message: 'unauthorized access' })
+            }
+
+            // verify the token
+            try {
+                const decoded = await admin.auth().verifyIdToken(token);
+                req.decoded = decoded;
+                next();
+            }
+            catch (error) {
+                return res.status(403).send({ message: 'forbidden access' })
+            }
+        }
+
+        const verifyAdmin = async (req, res, next) => {
+            const email = req.decoded.email;
+            const query = { email }
+            const user = await usersCollection.findOne(query);
+            if (!user || user.role !== 'admin') {
+                return res.status(403).send({ message: 'forbidden access' })
+            }
+            next();
+        }
+
+        const verifytourGuide = async (req, res, next) => {
+            const email = req.decoded.email;
+            const query = { email }
+            const user = await usersCollection.findOne(query);
+            if (!user || user.role !== 'tourGuide') {
+                return res.status(403).send({ message: 'forbidden access' })
+            }
+            next();
+        }
+
         //  user search ..........
 
         app.get("/users/search", async (req, res) => {
@@ -132,6 +175,30 @@ async function run() {
         });
 
 
+           app.get('/users/roleCount', async (req, res) => {
+            const pipeline = [
+                {
+                    $group: {
+                        _id: '$role',
+                        count: {
+                            $sum: 1
+                        }
+                    }
+                },
+                {
+                    $project: {
+                        role: '$_id',
+                        count: 1,
+                        _id: 0
+                    }
+                }
+            ];
+
+            const result = await usersCollection.aggregate(pipeline).toArray();
+            res.send(result);
+        })
+
+
 
         app.get('/users/:id', async (req, res) => {
             const id = req.params.id;
@@ -162,6 +229,11 @@ async function run() {
                 res.status(500).send({ message: 'Failed to get role' });
             }
         });
+
+
+
+     
+
 
         //  create user collection ......
 
@@ -287,6 +359,12 @@ async function run() {
                 res.status(500).json({ message: "Failed to fetch random packages", error });
             }
         });
+
+        app.get('/packagesCount', async (req, res) => {
+      const count = await packagesCollection.estimatedDocumentCount();
+      res.send({ count });
+    })
+
 
           app.get('/packages/:id', async (req, res) => {
             const id = req.params.id;
@@ -630,6 +708,29 @@ const size = parseInt(req.query.size);
                 res.status(500).send({ message: 'Failed to get payments' });
             }
         });
+
+
+        app.get('/payments/total', async (req, res) => {
+  try {
+    const result = await paymentsCollection.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalAmount: {
+            $sum: { $toDouble: "$amount" }
+          }
+        }
+      }
+    ]).toArray();
+
+    const total = result[0]?.totalAmount || 0;
+    res.send({ total });
+  } catch (error) {
+    console.error("Error calculating total payment:", error);
+    res.status(500).send({ error: "Failed to calculate total amount" });
+  }
+});
+
 
 
 // POST: Record payment and update parcel status
