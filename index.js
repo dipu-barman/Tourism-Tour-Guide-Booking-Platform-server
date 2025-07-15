@@ -69,7 +69,7 @@ async function run() {
                 return res.status(403).send({ message: 'forbidden access' })
             }
         }
-        
+
 // admin verfy .....
         const verifyAdmin = async (req, res, next) => {
             const email = req.decoded.email;
@@ -175,6 +175,7 @@ async function run() {
             }
         });
 
+// role count ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 
            app.get('/users/roleCount', async (req, res) => {
             const pipeline = [
