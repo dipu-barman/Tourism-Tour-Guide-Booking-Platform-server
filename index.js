@@ -364,12 +364,15 @@ async function run() {
                 res.status(500).json({ message: "Failed to fetch random packages", error });
             }
         });
+        
+        // ,,,,,,,,,,,,all packagecount...............
 
         app.get('/packagesCount', async (req, res) => {
             const count = await packagesCollection.estimatedDocumentCount();
             res.send({ count });
         })
-
+       
+        // ,,,,,,,,,,,,,,,,,get by id............
 
         app.get('/packages/:id', async (req, res) => {
             const id = req.params.id;
@@ -395,25 +398,7 @@ async function run() {
 
         //  alll.....tourGuides....here ...
 
-        // app.get('/booking', async (req, res) => {
-        //   const email = req.query.email;
-        //   const page = parseInt(req.query.page);
-        // const size = parseInt(req.query.size);
-
-        //   console.log(req.query)
-
-        //   try {
-        //     const bookings = await bookingCollection.find({   $or: [
-        //           { touristEmail: email },
-        //           { tourGuideEmail: email },
-        //         ],  }).skip(page * size) .limit(size).toArray();
-        //     res.send(bookings);
-        //   } catch (error) {
-        //     console.error('Error fetching bookings:', error);
-        //     res.status(500).send({ message: 'Server error' });
-        //   }
-        // });
-
+        
 
 
         // verifyFBToken, verifyAdmin,........
