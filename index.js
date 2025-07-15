@@ -830,28 +830,7 @@ async function run() {
         // mark updeded by techer...put..
 
 
-        // app.put('/assignmentmark/:id', async (req, res) => {
-        //   const id = req.params.id;
-
-        //   const filter = { _id: new ObjectId(id) };
-        //   const update = req.body;
-
-        //   const updatedDoc = {
-        //     $set: {
-        //       status: update.phendingvalue,
-        //       obtainedmark: update.obtainedmark,
-        //       techer: update.techer,
-        //       date: update.date
-        //     }
-        //   };
-
-        //   const result = await allAssignmets.updateOne(filter, updatedDoc);
-        //   res.send(result);
-        // });
-
-
-
-
+       
 
 
 
