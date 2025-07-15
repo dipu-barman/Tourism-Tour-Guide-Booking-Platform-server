@@ -577,6 +577,9 @@ async function run() {
         //             }
         //         });
 
+
+        // ,,,,,,,,,,,,,,,,,,...........,,,,
+        
         app.get('/booking', async (req, res) => {
             const email = req.query.email;
             const page = parseInt(req.query.page);
@@ -598,6 +601,7 @@ async function run() {
             }
         });
 
+// ,,,,,,,,,,,,,,,,,,,,,,,,,,bookingcount
 
         app.get('/bookingCount', async (req, res) => {
             const email = req.query.email;
@@ -645,6 +649,7 @@ async function run() {
 
 
 
+// ,,,,,,,booking,,,,,,,,,,,,,patch----id
 
         app.patch("/booking/:id", async (req, res) => {
             const { id } = req.params;
@@ -827,7 +832,7 @@ async function run() {
         });
 
 
-        // mark updeded by techer...put..
+       
 
 
        
